@@ -2,7 +2,7 @@
   "package": "models",
   "upstream": {
     "type": "github-release",
-    "owner": "arimxyer",
+    "owner": "reyamira",
     "repo": "models"
   },
   "packageFile": "package.nix",

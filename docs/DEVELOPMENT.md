@@ -15,7 +15,7 @@ every push to `main` and on every pull request.
 
 ## Upstream
 
-Upstream is [arimxyer/models](https://github.com/arimxyer/models), MIT
+Upstream is [reyamira/models](https://github.com/reyamira/models), MIT
 licensed. New versions are tracked through its GitHub releases, as
 [.github/update.json](../.github/update.json) declares.
 

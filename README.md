@@ -1,9 +1,13 @@
 # Models CLI (Nix)
 
-Nix flake packaging for [Models](https://github.com/arimxyer/models) by
-[arimxyer](https://github.com/arimxyer), a TUI and CLI for browsing AI models,
-benchmarks, and coding agents. The flake builds Models from source and offers
-it as a package and as an overlay.
+Nix flake packaging for [Models](https://github.com/reyamira/models), a TUI
+and CLI for browsing AI models, benchmarks, and coding agents. The flake builds
+Models from source and offers it as a package and as an overlay.
+
+Upstream ships its own flake, `nix run github:reyamira/models`, built with
+crane and a Rust overlay and served from upstream's binary cache. This one
+builds the same release with the nixpkgs you pass in and its Rust, asks you to
+trust no cache, and adds the overlay.
 
 It is declared for `x86_64-linux` and `aarch64-linux`. The flake's own check
 runs `models --version` and nothing more, so the interface and the subcommands
@@ -40,37 +44,14 @@ nix run github:Daaboulex/models-nix
 
 ## Use
 
-Launch the TUI:
-
 ```bash
 models
+models --help
 ```
 
-Browse AI models, benchmarks, and coding agents in an interactive terminal
-interface. It has three tabs.
-
-| Tab | What it is for |
-|---|---|
-| Models | Browse AI models across providers |
-| Benchmarks | Compare performance across benchmarks |
-| Agents | Track AI coding assistants with version detection |
-
-Keyboard shortcuts:
-
-| Key | Action |
-|---|---|
-| `Tab` | Switch between the Models, Benchmarks and Agents tabs |
-| `/` | Search or filter |
-| `Enter` | View model details |
-| `q` | Quit |
-
-CLI mode, without the interface:
-
-| Command | What it does |
-|---|---|
-| `models list` | List all models |
-| `models search "gpt-4"` | Search by name |
-| `models --version` | Show the version |
+`models` opens the interface and `models --help` lists the commands. What the
+tabs, the keys and the commands do is upstream's to say:
+[reyamira/models](https://github.com/reyamira/models#features).
 
 ## More
 
@@ -79,6 +60,6 @@ CLI mode, without the interface:
 
 ## License
 
-This packaging flake is [MIT](./LICENSE) licensed. Upstream [models](https://github.com/arimxyer/models) is MIT.
-
-The upstream [Models](https://github.com/arimxyer/models) project by [arimxyer](https://github.com/arimxyer) is licensed under the **MIT License**. See the [upstream LICENSE file](https://github.com/arimxyer/models/blob/main/LICENSE) for full terms.
+This packaging flake is [MIT](./LICENSE) licensed. Upstream
+[Models](https://github.com/reyamira/models) is MIT, see its
+[LICENSE](https://github.com/reyamira/models/blob/main/LICENSE).
