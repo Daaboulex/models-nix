@@ -26,14 +26,9 @@
       imports = [ inputs.std.flakeModules.base ];
 
       perSystem =
-        { pkgs, self', ... }:
+        { pkgs, ... }:
         {
           packages.default = pkgs.callPackage ./package.nix { };
-
-          checks.smoke = pkgs.runCommand "models-smoke" { } ''
-            ${self'.packages.default}/bin/models --version > /dev/null
-            touch "$out"
-          '';
         };
 
       flake.overlays.default = final: _prev: {
