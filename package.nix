@@ -2,7 +2,10 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  installShellFiles,
+  makeBinaryWrapper,
   versionCheckHook,
+  which,
 }:
 
 let
@@ -20,6 +23,19 @@ rustPlatform.buildRustPackage {
   };
 
   cargoHash = "sha256-DCjX3BTrW45CTMjAo6ednQdDpPAHWqt0ReS3h4SOxVc=";
+
+  nativeBuildInputs = [
+    installShellFiles
+    makeBinaryWrapper
+  ];
+
+  postInstall = ''
+    wrapProgram $out/bin/models --suffix PATH : ${lib.makeBinPath [ which ]}
+    installShellCompletion --cmd models \
+      --bash <($out/bin/models completions bash) \
+      --fish <($out/bin/models completions fish) \
+      --zsh <($out/bin/models completions zsh)
+  '';
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
